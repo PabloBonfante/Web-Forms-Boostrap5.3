@@ -7,7 +7,7 @@
                     <h1 class="text-warning"><strong>403</strong></h1>
                     <h2 class="text-muted">Acceso no autorizado</h2>
                     <p class="lead">
-                        No tenés permisos suficientes para acceder a esta página.
+                        No tenés permisos suficientes para acceder a <span id="paginaNoAutorizada" runat="server">esta página</span>.
                         Si creés que es un error, contactá al administrador del sistema.
                     </p>
                     <p>&nbsp;</p>

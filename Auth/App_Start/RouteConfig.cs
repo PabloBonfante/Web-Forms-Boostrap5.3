@@ -1,6 +1,7 @@
 using Auth.Seguridad;
 using Microsoft.AspNet.FriendlyUrls;
 using System;
+using System.IO;
 using System.Linq;
 using System.Web.Routing;
 
@@ -55,7 +56,8 @@ namespace Auth
         public static bool HasAccessToRoute(string route)
         {
             var routeInfo = ROUTES.FirstOrDefault(r =>
-                                                  r.Url.Equals(route, StringComparison.OrdinalIgnoreCase) &&
+                                                  (r.Url.Equals(route, StringComparison.OrdinalIgnoreCase) ||
+                                                   Path.GetFileNameWithoutExtension(r.PhysicalFile).Equals(route, StringComparison.OrdinalIgnoreCase)) &&
                                                   !r.IsAnonymous &&
                                                   r.IsInRol != null &&
                                                   r.IsInRol.Length > 0);

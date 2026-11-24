@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace Auth.Frm
 {
@@ -11,7 +6,8 @@ namespace Auth.Frm
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack && !string.IsNullOrEmpty(Request.QueryString["page"]))
+                paginaNoAutorizada.InnerHtml = $"la pagina <strong>{Request.QueryString["page"]}</strong>";
         }
     }
 }
