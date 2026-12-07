@@ -1,5 +1,6 @@
 ﻿using Auth.Seguridad;
 using System;
+using System.Web.UI;
 
 namespace Auth.Frm
 {
@@ -19,14 +20,20 @@ namespace Auth.Frm
             string usuario = txtUsuario.Text.Trim();
             string password = txtPassword.Text.Trim();
 
-            if (!AuthManager.Login(usuario, password, chkRecordarme.Checked))
+            // Registrar la tarea asíncrona en la página
+            RegisterAsyncTask(new PageAsyncTask(async () =>
             {
-                lblError.Text = "Usuario o contraseña incorrectos.";
-                lblError.Visible = true;
-                return;
-            }
+                bool loginExitoso = await AuthManager.Login(usuario, password, chkRecordarme.Checked);
 
-            RedirigirAlDestino();
+                if (!loginExitoso)
+                {
+                    lblError.Text = "Usuario o contraseña incorrectos.";
+                    lblError.Visible = true;
+                    return; // Salir de la tarea, no del método del click
+                }
+
+                RedirigirAlDestino();
+            }));
         }
 
         private void RedirigirAlDestino()

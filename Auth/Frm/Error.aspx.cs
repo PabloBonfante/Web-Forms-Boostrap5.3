@@ -21,8 +21,8 @@ namespace Auth.Frm
                     ex.ToString(),
                     Request.RawUrl);
 
-                pException.InnerHtml = $"Exception: {ex.Message} <br/> InnerException: {ex.InnerException.Message}";
-                pException.Visible = !string.IsNullOrEmpty(ex.Message) || !string.IsNullOrEmpty(ex.InnerException.Message);
+                pException.InnerHtml = $"Exception: {ex?.Message} <br/> InnerException: {ex?.InnerException?.Message}";
+                pException.Visible = !string.IsNullOrEmpty(ex.Message) || !string.IsNullOrEmpty(ex?.InnerException?.Message);
 
                 // 2. Limpia el error para que no se propague
                 Server.ClearError();

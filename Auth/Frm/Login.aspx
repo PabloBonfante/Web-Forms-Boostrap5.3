@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="Auth.Frm.Login"
-    Culture="es-AR" %>
+    Culture="es-AR" Async="true" AsyncTimeout="60" %>
 
 <!DOCTYPE html>
 
@@ -30,7 +30,7 @@
                                 Style="display: block;" />
 
                             <div class="form-group has-feedback">
-                                <asp:Label runat="server" AssociatedControlID="txtUsuario" Text="Usuario"
+                                <asp:Label runat="server" AssociatedControlID="txtUsuario" Text="Usuario *"
                                     CssClass="control-label" />
                                 <asp:TextBox ID="txtUsuario" runat="server"
                                     CssClass="form-control"
@@ -50,7 +50,7 @@
 
 
                             <div class="form-group has-feedback">
-                                <asp:Label runat="server" AssociatedControlID="txtPassword" Text="Contraseña"
+                                <asp:Label runat="server" AssociatedControlID="txtPassword" Text="Contraseña *"
                                     CssClass="control-label" />
 
                                 <asp:TextBox ID="txtPassword" runat="server"
@@ -81,7 +81,7 @@
                                 CausesValidation="true" ValidationGroup="VG_Login"
                                 CssClass="btn btn-primary btn-block"
                                 OnClick="btnLogin_Click"
-                                OnClientClick="if(Page_ClientValidate('VG_Login')) btnToggleLoading({ selector: this, busyText: 'Iniciando Session...' })"
+                                OnClientClick="if(Page_ClientValidate('VG_Login')) btnToggleLoading({ selector: this, busyText: 'Iniciando sesión...' })"
                                 ToolTip="Iniciar sesión con las credenciales ingresadas"
                                 aria-label="Iniciar sesión" />
                         </div>
