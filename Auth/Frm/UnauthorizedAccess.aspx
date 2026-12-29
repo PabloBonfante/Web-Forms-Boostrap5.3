@@ -11,14 +11,14 @@
                         Si creés que es un error, contactá al administrador del sistema.
                     </p>
                     <p>&nbsp;</p>
-                    <a runat="server" href="/Home" class="btn btn-primary btn-lg" title="Volver al inicio">
+                    <asp:HyperLink runat="server" NavigateUrl="<%$ RouteUrl:RouteName=Home %>" CssClass="btn btn-primary btn-lg" ToolTip="Volver al inicio">
                         <span class="glyphicon glyphicon-home" aria-hidden="true"></span>
                         Volver al inicio
-                    </a>
-                    <a runat="server" href="/Logout" class="btn btn-default btn-lg" title="Iniciar sesión con otra cuenta">
+                    </asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="<%$ RouteUrl:RouteName=Logout %>" CssClass="btn btn-default btn-lg" ToolTip="Iniciar sesión con otra cuenta">
                         <span class="glyphicon glyphicon-user" aria-hidden="true"></span>
                         Cambiar de usuario
-                    </a>
+                    </asp:HyperLink>
                 </div>
             </div>
         </div>

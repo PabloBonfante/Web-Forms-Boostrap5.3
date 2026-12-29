@@ -42,7 +42,7 @@ namespace Auth
 
             string currentFrm = System.IO.Path.GetFileNameWithoutExtension(Request.Url.AbsolutePath);
             if (!RouteConfig.HasAccessToRoute(currentFrm))
-                Response.Redirect($"/UnauthorizedAccess?page={HttpUtility.ParseQueryString(currentFrm)}");
+                Response.Redirect($"~/UnauthorizedAccess?page={HttpUtility.ParseQueryString(currentFrm)}");
         }
 
         protected void Application_Error(object sender, EventArgs e)

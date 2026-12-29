@@ -39,7 +39,8 @@
                                     aria-label="Nombre de usuario"
                                     aria-required="true"
                                     autocomplete="username"
-                                    autofocus="autofocus" />
+                                    autofocus="autofocus"
+                                    data-disabled-on-submit="true" />
 
                                 <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
 
@@ -60,7 +61,8 @@
                                     placeholder="Ej: admin123"
                                     aria-label="Contraseña"
                                     aria-required="true"
-                                    autocomplete="current-password" />
+                                    autocomplete="current-password"
+                                    data-disabled-on-submit="true" />
 
                                 <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
 
@@ -69,7 +71,7 @@
                                     CssClass="invalid-feedback" Display="Dynamic" ValidationGroup="VG_Login" />
                             </div>
 
-                            <div class="checkbox" aria-label="Recordarme" title="Marcar para mantener la sesión iniciada">
+                            <div class="checkbox" aria-label="Recordarme" title="Marcar para mantener la sesión iniciada" data-disabled-on-submit="true">
                                 <label>
                                     <asp:CheckBox ID="chkRecordarme" runat="server" />
                                     Recordarme
@@ -81,7 +83,7 @@
                                 CausesValidation="true" ValidationGroup="VG_Login"
                                 CssClass="btn btn-primary btn-block"
                                 OnClick="btnLogin_Click"
-                                OnClientClick="if(Page_ClientValidate('VG_Login')) btnToggleLoading({ selector: this, busyText: 'Iniciando sesión...' })"
+                                OnClientClick="if(Page_ClientValidate('VG_Login')) btnToggleLoading({ selector: this, busyText: 'Iniciando sesión...', disabledTo: '[data-disabled-on-submit]' })"
                                 ToolTip="Iniciar sesión con las credenciales ingresadas"
                                 aria-label="Iniciar sesión" />
                         </div>

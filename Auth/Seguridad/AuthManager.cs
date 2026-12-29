@@ -74,8 +74,7 @@ namespace Auth.Seguridad
         /// <summary>
         /// Verifica si el usuario actual es administrador.
         /// </summary>
-        public static bool IsAdmin() =>
-            HttpContext.Current?.User?.IsInRole("Admin") ?? false;
+        public static bool IsAdmin() => IsInRole("Admin");
 
         public static bool IsInRole(string role) =>
             HttpContext.Current?.User?.IsInRole(role) ?? false;

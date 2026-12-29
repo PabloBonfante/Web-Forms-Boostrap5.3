@@ -21,10 +21,10 @@
                             o fue movida a otra ubicación.
                         </p>
                         <p>&nbsp;</p>
-                        <a runat="server" href="~/Default.aspx" class="btn btn-primary btn-lg" title="Volver al inicio">
+                        <asp:HyperLink runat="server" NavigateUrl="<%$ RouteUrl:RouteName=Home %>" CssClass="btn btn-primary btn-lg" ToolTip="Volver al inicio">
                             <span class="glyphicon glyphicon-home" aria-hidden="true"></span>
                             Volver al inicio
-                        </a>
+                        </asp:HyperLink>
                     </div>
                 </div>
             </div>

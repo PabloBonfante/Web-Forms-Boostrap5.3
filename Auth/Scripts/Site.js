@@ -1,4 +1,4 @@
-﻿function btnToggleLoading({ selector, busyText = null, disabled = true }) {
+﻿function btnToggleLoading({ selector, busyText = null, disabled = true, disabledTo = null  }) {
     var btn = (typeof selector === 'object')
         ? selector
         : document.querySelector(selector);
@@ -37,6 +37,30 @@
             }
             btn.removeAttribute('data-original-text');
         }
+    }
+
+    // habilita/deshabilita todos los elementos del selector indicado en disabledTo
+    if (disabledTo) {
+        var targets = (typeof disabledTo === 'object' && disabledTo.length !== undefined)
+            ? disabledTo
+            : document.querySelectorAll(disabledTo);
+
+        Array.prototype.forEach.call(targets, function (el) {
+            if (!el) return;
+
+            // Si el elemento ya fue procesado como "btn" principal, evitamos duplicar
+            if (el === btn) return;
+
+            if (disabled) {
+                el.classList.add('aspNetDisabled');
+                el.setAttribute('aria-disabled', 'true');
+                el.setAttribute('aria-busy', 'true');
+            } else {
+                el.classList.remove('aspNetDisabled');
+                el.removeAttribute('aria-disabled');
+                el.removeAttribute('aria-busy');
+            }
+        });
     }
 }
 
